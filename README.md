@@ -78,6 +78,12 @@ Open the application in your browser:
 
 http://127.0.0.1:8000
 
+
+## Run the Tests
+```bash
+python -m pytest app/tests/ -v
+```
+
 ## Examples
 
 ![Classification Result](docs/images/classification-result.png)
