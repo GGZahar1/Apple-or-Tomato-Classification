@@ -25,7 +25,6 @@ async def get_homepage(request: Request):
     )
 
 
-
 @app.post("/predict")
 def predict(
         request: Request,
@@ -50,7 +49,8 @@ def predict(
                 request=request,
                 name="index.html",
                 context={
-                    "error": "Only JPG, JPEG, PNG and WEBP images are supported."
+                    "error": "Only JPG, JPEG,"
+                             " PNG and WEBP images are supported."
                 },
                 status_code=400
             )
@@ -79,7 +79,8 @@ def predict(
     except (
         UnidentifiedImageError,
         OSError,
-        Image.DecompressionBombError):
+        Image.DecompressionBombError
+    ):
         return TEMPLATES.TemplateResponse(
             request=request,
             name="index.html",
