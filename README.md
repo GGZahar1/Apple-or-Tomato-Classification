@@ -14,7 +14,7 @@ A local web application that uses a Convolutional Neural Network (CNN) to classi
 
 ## Dataset
 
-[Kaggle Dataset](https://www.kaggle.com/datasets/samuelcortinhas/apples-or-tomatoes-image-classification)
+[Apples or Tomatoes Image Classification Dataset](https://www.kaggle.com/datasets/samuelcortinhas/apples-or-tomatoes-image-classification)
 
 ## Google Colab
 
@@ -22,7 +22,7 @@ A local web application that uses a Convolutional Neural Network (CNN) to classi
 
 ## Model
 
-- Architecture: CNN
+- Architecture: CNN (Keras Sequential)
 - Input image size: 224x224
 - Classes: Apples and Tomatoes
 - Test accuracy: 84.54%
@@ -38,14 +38,26 @@ cd Apple-or-Tomato-Classification
 
 Create a virtual environment:
 
+**Windows:**
 ```bash
 python -m venv .venv
 ```
 
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+```
+
 Activate the virtual environment:
 
+**Windows (CMD):**
 ```bash
 .venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source .venv/bin/activate
 ```
 
 Install dependencies:
@@ -56,7 +68,7 @@ pip install -r requirements.txt
 
 ## Run the Application
 
-Start the server:
+Start the FastAPI server:
 
 ```bash
 uvicorn app.main:app --reload
@@ -68,7 +80,7 @@ http://127.0.0.1:8000
 
 ## Examples
 
-![Classification Result](<docs/images/Знімок екрана 2026-12-11 235720.png>)
+![Classification Result](docs/images/classification-result.png)
 
 ## Supported Image Formats
 
