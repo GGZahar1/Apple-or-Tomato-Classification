@@ -1,10 +1,10 @@
+from io import BytesIO
 from fastapi import FastAPI, Request, UploadFile, File
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 import tensorflow as tf
 import numpy as np
 from PIL import Image, UnidentifiedImageError
-from io import BytesIO
 
 
 model = tf.keras.models.load_model("app/model/classifier.keras")
