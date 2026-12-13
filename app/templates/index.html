@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Classifier</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">FC</div>
+            <span>IMAGE CLASSIFIER</span>
+        </header>
+        <main>
+            <div class="tag">AI IMAGE RECOGNITION</div>
+            <h1>What is in your image?</h1>
+            <p class="subtitle">
+                Upload an image and let AI identify your fruit.
+            </p>
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <label class="upload-box" for="file">
+                    <div class="upload-icon">↑</div>
+
+                    <h3 id="upload-title">Choose an image</h3>
+                    <p id="file-name">JPG, PNG or WEBP</p>
+
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+                </label>
+                <button type="submit" id="submit-btn">
+                    Classify Image
+                </button>
+            </form>
+            {% if result %}
+            <section class="result-card">
+                <div class="result-top">
+                    <span class="result-label">CLASSIFICATION RESULT</span>
+                    <span class="status-dot"></span>
+                </div>
+                <h2>{{ result }}</h2>
+                <div class="confidence-row">
+                    <span>Confidence</span>
+                    <strong>{{ confidence }}%</strong>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill" style="width: {{ confidence }}%"></div>
+                </div>
+            </section>
+            {% endif %}
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+        </main>
+        <footer>
+            Powered by TensorFlow & CNN
+        </footer>
+    </div>
+    <script>
+        const fileInput = document.getElementById("file");
+        const fileName = document.getElementById("file-name");
+        const uploadTitle = document.getElementById("upload-title");
+        const submitButton = document.getElementById("submit-btn");
+        fileInput.addEventListener("change", () => {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+                uploadTitle.textContent = "Image selected";
+            } else {
+                fileName.textContent = "JPG, PNG or WEBP";
+                uploadTitle.textContent = "Choose an image";
+            }
+        });
+        document.querySelector("form").addEventListener("submit", (event) => {
+            if (!fileInput.files.length) {
+                event.preventDefault();
+                return;
+            }
+            submitButton.textContent = "Classifying...";
+            submitButton.disabled = true;
+        });
+    </script>
+</body>
+</html>
